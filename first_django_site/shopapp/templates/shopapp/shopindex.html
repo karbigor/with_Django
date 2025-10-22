@@ -1,0 +1,17 @@
+{% extends "shopapp/base.html" %}
+{% block body %}
+    {%  now 'l' as wd %}
+    {%  now 'd' as day %}
+    {%  now 'F' as month %}
+    {%  now 'Y' as year %}
+    {%  now 'H:m' as time %}
+    <h1> Сегодня {{wd|lower}}, {{day}} число, {{month|lower}}-месяц, {{year}} года, в Чите {{time}} </h1>
+    <p> В продаже имеется: </p>
+    <div>
+        {% for l in products %}
+           <li> {{l|capfirst|urlize}} </li> <br>
+        {% empty %}
+            <p> Всем привет, у нас ничего нет. </p>
+        {% endfor %}
+    </div>
+{% endblock %}
