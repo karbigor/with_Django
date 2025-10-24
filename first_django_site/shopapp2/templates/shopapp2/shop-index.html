@@ -1,0 +1,9 @@
+{% extends 'shopapp2/base.html' %}
+{% block body %}
+    <h1> Здесь, наверное предполагалось перечисление URL-ов вручную. <br>
+    Мне это показалось скучным. <br>
+    Поэтому слепил таакую недоделку.</h1>
+    {% for url in urls %}
+        <p> {{url|urlize}} </p>
+    {% endfor %}
+{% endblock %}
