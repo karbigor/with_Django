@@ -1,0 +1,9 @@
+{% extends 'shopapp2/base.html' %}
+
+{% block body %}
+    {% for product in products %}
+        <p> {{product.name}}, цена - {{product.price}}, скидка - {{product.discount}} </p>
+    {% empty %}
+        <p> Товары иссякли ((( </p>
+    {% endfor %}
+{% endblock %}

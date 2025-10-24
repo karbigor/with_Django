@@ -1,0 +1,11 @@
+{% extends 'shopapp2/base.html' %}
+
+{% block body %}
+    <ul>
+    {% for client in clients %}
+        <li> {% firstof client.first_name client.username %} </li>
+    {% empty %}
+        <p> А нету клиентов. Разбежались все. </p>
+    {% endfor %}
+    </ul>
+{% endblock %}

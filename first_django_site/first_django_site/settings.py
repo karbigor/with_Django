@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'shopapp.apps.ShopappConfig',
+    'shopapp2.apps.Shopapp2Config',
 ]
 
 MIDDLEWARE = [
