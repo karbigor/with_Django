@@ -11,6 +11,13 @@ class Product(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     archived = models.BooleanField(default=False)
 
+    @property
+    def pure_price(self):
+        return self.price - self.discount
+
+    def __str__(self):
+        return f'{self.name!r} - {self.price}'
+
 class Order(models.Model):
     address = models.CharField(null=False, max_length=300, blank=True)
     description = models.TextField()
