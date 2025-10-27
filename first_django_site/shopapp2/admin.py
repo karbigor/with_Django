@@ -30,15 +30,18 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
     def percent_of_discount(self, obj: Product) -> str:
         return f'{round((obj.discount/obj.price)*100, 2)}%'
 
-    list_display = 'pk', 'name', 'price', 'discount', 'pure_price', 'percent_of_discount', 'description', "archived"
+    list_display = 'pk', 'name', 'price', 'discount', 'description', "archived"
+    # readonly_fields - иначе нельзя добавить в fieldsets
+    readonly_fields = 'pure_price', 'percent_of_discount'
     list_display_links = ['name']
     search_fields = 'name', 'price', 'discount'
     ordering = ["-name"]
     inlines = [OrderInLine, ]
     actions = [mark_archived, mark_unarchived, 'export_csv']
+    # разбиение на разные секции с разными свойствами
     fieldsets = [
         (None, {'fields': ('name', 'description')}),
-        ("Price options", {'fields': ('price', 'discount'), 'classes': ('wide',)}),
+        ("Price options", {'fields': ('price', 'discount', 'pure_price', 'percent_of_discount'), 'classes': ('wide',)}),
         ('Extra options', {'fields':('archived',), 'classes': ('collapse',)})
     ]
 

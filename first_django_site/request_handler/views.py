@@ -1,11 +1,13 @@
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 
+MAX_FILE_LEN = 2*1024 #2 кб
+
 def handler(request: HttpRequest) -> HttpResponse:
     try:
         file = request.FILES['file']
         file_content = file.read()
-        if len(file_content) > 2000:
+        if len(file_content) > MAX_FILE_LEN:
             answer = 'File in too large.'
             file_content = ''
         else:

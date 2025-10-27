@@ -8,9 +8,11 @@
         {% for product in order.products.all %}
             <li> {{product.name}} </li>
         {% empty %}
-            <li Пусто ( </li>
+            <li> Пусто ( </li>
         {% endfor %}
         </ul>
     {% endfor %}
+    <a href="{% url 'shopapp2:add_order' %}"> Добавить заказ </a>
+
     </ul>
 {% endblock %}
