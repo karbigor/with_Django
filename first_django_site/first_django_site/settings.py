@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     'shopapp.apps.ShopappConfig',
     'shopapp2.apps.Shopapp2Config',
+    'request_handler.apps.RequestHandlerConfig',
 ]
 
 MIDDLEWARE = [
@@ -50,6 +51,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'request_handler.middlewares.TemporaryControlMiddlewares',
 ]
 
 ROOT_URLCONF = 'first_django_site.urls'
