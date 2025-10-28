@@ -1,4 +1,5 @@
 import datetime
+from http import HTTPStatus
 
 from django.http import HttpRequest, HttpResponse
 
@@ -14,11 +15,11 @@ class TemporaryControlMiddlewares:
         # Чистим словарь времени последнего запроса
         self.clients = { ip: last_request for ip, last_request in self.clients.items()
                          if current_time - last_request <= datetime.timedelta(seconds=3)}
-        # Отсейваем всех, кто "трындит"
+        # Отсеиваем всех, кто "трындит"
         if (client_ip in self.clients and
                 current_time - self.clients[client_ip] <= datetime.timedelta(seconds=2)):
             self.clients[client_ip] = current_time
-            return HttpResponse("Temporary error. Please wait 2 seconds.")
+            return HttpResponse("Temporary error. Please wait 2 seconds.", status=HTTPStatus.TOO_MANY_REQUESTS)
         # Обслуживаем адекватных
         self.clients[client_ip] = current_time
         response = self.get_response(request)

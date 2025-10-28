@@ -6,4 +6,5 @@
     {% empty %}
         <p> Товары иссякли ((( </p>
     {% endfor %}
+    <a href="{% url 'shopapp2:add_product' %}"> Добавить товар </a>
 {% endblock %}
