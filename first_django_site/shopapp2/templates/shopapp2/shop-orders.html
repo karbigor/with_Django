@@ -3,16 +3,14 @@
 {% block body %}
     <ul>
     {% for order in orders %}
-        <li> Заказ № {{order.id}}, клиент - {{order.client}}</li>
-        <ul>
+        <li> <a href="{% url 'shopapp2:order_detail' pk=order.pk %}"> Заказ № {{order.pk}}</a>, клиент - {{order.client}}</li>
         {% for product in order.products.all %}
             <li> {{product.name}} </li>
         {% empty %}
             <li> Пусто ( </li>
         {% endfor %}
-        </ul>
     {% endfor %}
+    </ul>
     <a href="{% url 'shopapp2:add_order' %}"> Добавить заказ </a>
 
-    </ul>
 {% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'shopapp2/base.html' %}
+
+{% block body %}
+    <p>Товар - {{product.name}},</p>
+    <p>цена - {{product.price}},</p>
+    <p>скидка - {{product.discount}} </p>
+    <a href="{% url 'shopapp2:product_update' pk=product.pk %}"> Редактировать товар </a> <br>
+    <a href="{% url 'shopapp2:product_archive' pk=product.pk %}"> Удалить товар </a> <br>
+    <a href="{% url 'shopapp2:products_list' %}"> Вернуться к списку товаров </a>
+{% endblock %}

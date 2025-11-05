@@ -1,0 +1,8 @@
+{% extends 'shopapp/base.html' %}
+{% block body %}
+    <form method="Post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+{% endblock %}
