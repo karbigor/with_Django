@@ -1,0 +1,17 @@
+{% extends 'shopapp/base.html' %}
+{% block head %}
+     <title>Удаление заказа</title>
+{% endblock %}
+{% block body %}
+    <h1>Удалить заказ "{{object.pk}}"?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>Вы уверены, что хотите удалить этот заказ?</p>
+        <button type="submit" >
+            Да, удалить
+        </button>
+        <button type="button" onclick="window.history.back();">
+            Отмена
+        </button>
+    </form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'shopapp2/base.html' %}
+
+{% block body %}
+    <p>Заказ - {{order.pk}},</p>
+    <p>Адрес доставки - {{order.address}},</p>
+    <p>Описание заказа - {{order.description}},</p>
+    <p>Дата создания - {{order.created}},</p>
+    {% if order.done %}
+        <p>Заказ исполнен,</p>
+    {% else %}
+        <p>Заказ в работе</p>
+    {% endif %}
+    <p>Заказчик - {{order.client}},</p>
+    <p>Состав заказа:</p>
+    <ul>
+    {% for product in order.products.all %}
+        <li>{{product}},</li>
+    {% endfor %}
+    </ul>
+    <a href="{% url 'shopapp2:order_update' pk=order.pk %}"> Редактировать заказ</a> <br>
+    <a href="{% url 'shopapp2:order_delete' pk=order.pk %}"> Удалить заказ </a> <br>
+    <a href="{% url 'shopapp2:orders' %}"> Вернуться к списку заказов </a>
+
+{% endblock %}

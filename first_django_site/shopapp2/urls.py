@@ -1,4 +1,4 @@
-from .views import shop_index, shop_products, shop_clients, shop_orders, add_product, add_order
+from .views import shop_index, ProductsListView, OrderUpdateView, OrderDeleteView, OrderDetailView, ProductDetailView, ProductUpdateView, ProductArchiveView, shop_clients, OrderList, ProductAdd, OrderAdd
 
 from django.urls import path
 
@@ -6,10 +6,15 @@ app_name = 'shopapp2'
 
 urlpatterns = [
     path('', shop_index, name='index'),
-    path('products/', shop_products, name='products'),
+    path('products/', ProductsListView.as_view(), name='products_list'),
+    path('product/<int:pk>/', ProductDetailView.as_view(), name='product_detail'),
+    path('order/<int:pk>/', OrderDetailView.as_view(), name='order_detail'),
+    path('product_update/<int:pk>/', ProductUpdateView.as_view(), name='product_update'),
+    path('product_archive/<int:pk>/', ProductArchiveView.as_view(), name='product_archive'),
+    path('order_update/<int:pk>/', OrderUpdateView.as_view(), name='order_update'),
+    path('order_delete/<int:pk>/', OrderDeleteView.as_view(), name='order_delete'),
     path('clients/', shop_clients, name='clients'),
-    path('orders/', shop_orders, name='orders'),
-    path('add_product/', add_product, name='add_product'),
-    path('add_order/', add_order, name='add_order'),
-
+    path('orders/', OrderList.as_view(), name='orders'),
+    path('add_product/', ProductAdd.as_view(), name='add_product'),
+    path('add_order/', OrderAdd.as_view(), name='add_order'),
 ]
