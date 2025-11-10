@@ -21,5 +21,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('shop/', include('shopapp.urls')),
     path("shop2/", include("shopapp2.urls")),
-    path("request_handler/", include("request_handler.urls"))
+    path("request_handler/", include("request_handler.urls")),
+    path('accounts/', include('myauth.urls')),
 ]

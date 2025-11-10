@@ -2,13 +2,15 @@ from tempfile import template
 
 from django.contrib.auth.views import LoginView
 
-from .views import (index_view, MyLogout, set_cookie_view, get_cookie_view,
-                    set_session_view, get_session_view, clear_cookie_and_session)
+from .views import (index_view, MyLogout, set_cookie_view, get_cookie_view, RegisterView,
+                    set_session_view, get_session_view, clear_cookie_and_session, AboutMeView)
 from django.urls import path
 
 app_name = 'myauth'
 urlpatterns = [
     path('', index_view, name='index'),
+    path('register', RegisterView.as_view(), name='register'),
+    path('about-me/', AboutMeView.as_view(), name='about-me'),
     path('login/',
          LoginView.as_view(template_name='myauth/login.html', redirect_authenticated_user = True),
          name='login'),

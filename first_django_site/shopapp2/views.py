@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from .models import Product, Order
@@ -40,11 +41,14 @@ class ProductDetailView(DetailView):
     model = Product
     context_object_name = 'product'
 
-class ProductUpdateView(UpdateView):
+class ProductUpdateView(PermissionRequiredMixin, UserPassesTestMixin, UpdateView):
+    permission_required = 'shopapp2.change_product'
     template_name = 'shopapp2/update_product.html'
     model = Product
-    fields = '__all__'
+    fields = ['name', 'description', 'price', 'discount', 'archived', ]
     context_object_name = 'product'
+    def test_func(self):
+        return self.get_object().created_by == self.request.user
 
     def get_success_url(self):
         return reverse_lazy("shopapp2:product_detail", kwargs={'pk': self.object.pk})
@@ -59,11 +63,17 @@ class ProductArchiveView(DeleteView):
         self.object.save()
         return HttpResponseRedirect(success_url)
 
-class ProductAdd(CreateView):
+
+class ProductAdd(PermissionRequiredMixin, CreateView):
+    permission_required = 'shopapp2.add_product'
     template_name = 'shopapp2/add_product.html'
     model = Product
-    fields = '__all__'
+    fields = ['name', 'description', 'price', 'discount', 'archived',]
     success_url = reverse_lazy("shopapp2:products_list")
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        response = super().form_valid(form)
+        return response
 
 class OrderList(ListView):
     template_name = 'shopapp2/shop-orders.html'
@@ -91,7 +101,8 @@ class OrderDeleteView(DeleteView):
 
 
 def shop_clients(request: HttpRequest):
-    context = {'clients': User.objects.all()}
+    context = {'clients': User.objects.all(), 'current_user': request.user.username,
+               'current_user_permissions': request.user.get_all_permissions()}
     return render(request, 'shopapp2/shop-clients.html', context=context)
 
 
