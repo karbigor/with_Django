@@ -1,0 +1,20 @@
+{% extends 'myauth/base.html' %}
+
+{% block head %} Приветствие. {% endblock %}
+
+{% block body %}
+    {% if user %}
+        <p> Цезарь приветствует тебя, идущий на смерть {{user}}!!! </p>
+         <form method="post" action="{% url 'myauth:logout' %}">
+             {% csrf_token %}
+             <button type="submit"> Выйти </button>
+         </form>
+    {% else %}
+        <p> Привет тебе, неаутентифицированный пользователь. </p>
+         <form method="get" action="{% url 'myauth:login' %}">
+             {% csrf_token %}
+             <button type="submit"> Войти </button>
+         </form>
+    {% endif %}
+
+{% endblock %}

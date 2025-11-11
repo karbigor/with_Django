@@ -1,0 +1,25 @@
+{%extends 'myauth/base.html'%}
+
+{% block head %}
+    <title> About me </title>
+{% endblock %}
+
+{% block body %}
+    <h1> User info. </h1>
+    {% if user.is_authenticated %}
+    <ul>
+        <li> <h2> Details. </h2>
+        <ul>
+            <li> Name: {{user.username}} </li>
+            <li> First name: {{user.firstname}} </li>
+            <li> Last name: {{user.lastname}} </li>
+            <li> Email: {{user.email}} </li>
+            <li> Biography: {{user.bio}} </li>
+            <li> Agreement accepted: {{user.agreement_accepted}} </li>
+        </ul>
+        </li>
+    </ul>
+    {% else %}
+        <p> User in anony-mouse</p>
+    {% endif %}
+{% endblock %}

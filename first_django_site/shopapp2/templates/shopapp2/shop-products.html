@@ -6,5 +6,7 @@
     {% empty %}
         <p> Товары иссякли ((( </p>
     {% endfor %}
-    <a href="{% url 'shopapp2:add_product' %}"> Добавить товар </a>
+    {%if perms.shopapp2.add_product %}
+        <a href="{% url 'shopapp2:add_product' %}"> Добавить товар </a>
+    {% endif %}
 {% endblock %}

@@ -8,6 +8,19 @@
     </title>
 </head>
 <body>
+    {% if user.username %}
+        <p> Приветствую тебя, {{user.username}}!!! </p>
+         <form method="post" action="{% url 'myauth:logout' %}">
+             {% csrf_token %}
+             <button type="submit"> Выйти </button>
+         </form>
+    {% else %}
+        <p> Привет тебе, неаутентифицированный пользователь. </p>
+         <form method="get" action="{% url 'myauth:login' %}">
+             {% csrf_token %}
+             <button type="submit"> Войти </button>
+         </form>
+    {% endif %}
     {% block body %}
     {% endblock %}
 </body>

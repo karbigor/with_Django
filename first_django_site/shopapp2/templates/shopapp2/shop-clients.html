@@ -8,4 +8,15 @@
         <p> А нету клиентов. Разбежались все. </p>
     {% endfor %}
     </ul>
+    <p> Аутентифицирован пользователь {{current_user}}</p>
+    {% if current_user_permissions %}
+        <p> с правами:</p>
+        {% for permission in current_user_permissions %}
+        <ul>
+            <li>{{permission}}</li>
+        </ul>
+        {% endfor %}
+    {% else %}
+        <p> без всяких прав.</p>
+    {% endif %}
 {% endblock %}
