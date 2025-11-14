@@ -1,12 +1,12 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, View
 
 from .models import Product, Order
 from django.contrib.auth.models import User, Group
 from django.shortcuts import render, reverse, redirect
-from django.http import HttpRequest, HttpResponseRedirect
+from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.urls import get_resolver, reverse_lazy
-
+import sys
 from shopapp2.forms import ProductForm, OrderForm
 
 def shop_index(request: HttpRequest):
@@ -48,7 +48,8 @@ class ProductUpdateView(PermissionRequiredMixin, UserPassesTestMixin, UpdateView
     fields = ['name', 'description', 'price', 'discount', 'archived', ]
     context_object_name = 'product'
     def test_func(self):
-        return self.get_object().created_by == self.request.user
+        user = self.request.user
+        return user.is_superuser or self.get_object().created_by == user
 
     def get_success_url(self):
         return reverse_lazy("shopapp2:product_detail", kwargs={'pk': self.object.pk})
@@ -111,6 +112,24 @@ class OrderAdd(CreateView):
     model = Order
     fields = '__all__'
     success_url = reverse_lazy("shopapp2:orders")
+
+class DumpOrders(UserPassesTestMixin, View):
+    def test_func(self):
+        user = self.request.user
+        return user.is_staff or user.is_superuser
+
+    def get(self, request):
+        orders = Order.objects.order_by('pk').all()
+        orders_json = [{
+            'pk': order.pk,
+            'address': order.address,
+            'client': str(order.client),
+            'created': str(order.created),
+            'description': order.description
+        }
+        for order in orders
+        ]
+        return JsonResponse({'orders': orders_json})
 
 #def add_order(request: HttpRequest):
 #    if request.POST:

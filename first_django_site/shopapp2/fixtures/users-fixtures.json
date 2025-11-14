@@ -1,0 +1,78 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$yBUl5U5U2bVqF0VaSh4vQv$fVpo3PuUsRDl1/llfTbw+U5pDm1G0xeqGIpzg6GiZJA=",
+      "last_login": "2025-10-24T00:12:35Z",
+      "is_superuser": true,
+      "username": "Igogor",
+      "first_name": "Igor",
+      "last_name": "",
+      "email": "",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2025-10-22T02:22:52Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$jWGEOGRNu9RNlTRg4rWjlp$05K4DsqAlMCk5GJ12pri2fdsmpSckuuYYjrisBXeyqw=",
+      "last_login": "2025-11-10T09:49:33.356Z",
+      "is_superuser": false,
+      "username": "Alena",
+      "first_name": "Alena",
+      "last_name": "Karbusheva",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-10-24T00:14:32Z",
+      "groups": [
+        2
+      ],
+      "user_permissions": [
+        29
+      ]
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$dyEwMcQxPVBjZG1JUWKFFr$wzcHyCfViFnKlO00CK2Vrb8aziOfqPuIdi0ERBglKJQ=",
+      "last_login": "2025-11-13T02:21:28.485Z",
+      "is_superuser": true,
+      "username": "igor",
+      "first_name": "",
+      "last_name": "",
+      "email": "karbigor@yandex.ru",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2025-11-08T12:46:46.816Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$VftZp1MqsDx7xne8aNnpRv$tK8AZaaZFjuHEnyaUn9ZlAIg4Qfq5PInWKx1n58QS0w=",
+      "last_login": "2025-11-10T09:24:03.229Z",
+      "is_superuser": false,
+      "username": "Mari",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-11-08T12:50:02.466Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  }
+]

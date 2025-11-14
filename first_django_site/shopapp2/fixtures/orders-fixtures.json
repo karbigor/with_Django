@@ -1,0 +1,76 @@
+[
+  {
+    "model": "shopapp2.order",
+    "pk": 2,
+    "fields": {
+      "address": "",
+      "description": "",
+      "created": "2025-10-24T01:45:19.908Z",
+      "done": false,
+      "client": 2,
+      "products": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "shopapp2.order",
+    "pk": 3,
+    "fields": {
+      "address": "ghdf",
+      "description": "oiulyu",
+      "created": "2025-10-27T11:21:45.936Z",
+      "done": false,
+      "client": 2,
+      "products": [
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "model": "shopapp2.order",
+    "pk": 4,
+    "fields": {
+      "address": "ghdf",
+      "description": "oiulyusfsdfds",
+      "created": "2025-10-27T11:30:47.658Z",
+      "done": false,
+      "client": 2,
+      "products": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "model": "shopapp2.order",
+    "pk": 5,
+    "fields": {
+      "address": "апрар",
+      "description": "шжщдшнд",
+      "created": "2025-10-27T11:42:50.170Z",
+      "done": false,
+      "client": 1,
+      "products": [
+        2
+      ]
+    }
+  },
+  {
+    "model": "shopapp2.order",
+    "pk": 7,
+    "fields": {
+      "address": "apotnvyedke",
+      "description": "dncufhr78uhr",
+      "created": "2025-11-05T14:20:06.856Z",
+      "done": false,
+      "client": 2,
+      "products": [
+        2,
+        3
+      ]
+    }
+  }
+]

@@ -26,3 +26,7 @@ class Order(models.Model):
     done = models.BooleanField(default=False)
     client = models.ForeignKey(User, on_delete=models.CASCADE)
     products = models.ManyToManyField(Product, related_name='orders')
+
+
+    def __str__(self):
+        return f'{self.pk!r} - {self.client}'
