@@ -1,0 +1,132 @@
+[
+  {
+    "model": "shopapp2.product",
+    "pk": 1,
+    "fields": {
+      "name": "TipTop",
+      "description": "",
+      "price": "100.00",
+      "discount": 5,
+      "created": "2025-10-23T14:01:17.606Z",
+      "archived": true,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 2,
+    "fields": {
+      "name": "LiapShliop",
+      "description": "h",
+      "price": "300.00",
+      "discount": 100,
+      "created": "2025-10-23T14:01:17.620Z",
+      "archived": false,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 3,
+    "fields": {
+      "name": "OpKhlop",
+      "description": "",
+      "price": "200.00",
+      "discount": 9,
+      "created": "2025-10-23T14:01:17.632Z",
+      "archived": false,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 4,
+    "fields": {
+      "name": "dssd",
+      "description": "jkhk",
+      "price": "100.00",
+      "discount": 2,
+      "created": "2025-10-27T11:02:19.385Z",
+      "archived": true,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 6,
+    "fields": {
+      "name": "dssduttr",
+      "description": "jkhktyu",
+      "price": "1000.00",
+      "discount": 21,
+      "created": "2025-10-27T11:03:43.319Z",
+      "archived": false,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 8,
+    "fields": {
+      "name": "гнлнглонг",
+      "description": "кнекен",
+      "price": "54545.00",
+      "discount": 3,
+      "created": "2025-10-27T11:43:56.756Z",
+      "archived": false,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 9,
+    "fields": {
+      "name": "dddffff",
+      "description": "jkjhkjh1",
+      "price": "10000.00",
+      "discount": 1000,
+      "created": "2025-11-05T11:43:24.228Z",
+      "archived": false,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 10,
+    "fields": {
+      "name": "dddffff",
+      "description": "jkjhkjh",
+      "price": "10000.00",
+      "discount": 1000,
+      "created": "2025-11-05T11:43:54.752Z",
+      "archived": true,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 11,
+    "fields": {
+      "name": "lkklllkl",
+      "description": "ertfd",
+      "price": "20000.00",
+      "discount": 3000,
+      "created": "2025-11-05T11:44:32.510Z",
+      "archived": true,
+      "created_by": null
+    }
+  },
+  {
+    "model": "shopapp2.product",
+    "pk": 12,
+    "fields": {
+      "name": "aeakj",
+      "description": "dgtggh2",
+      "price": "12.00",
+      "discount": 1,
+      "created": "2025-11-10T04:12:43.391Z",
+      "archived": false,
+      "created_by": 2
+    }
+  }
+]

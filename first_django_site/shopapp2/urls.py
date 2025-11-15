@@ -1,4 +1,6 @@
-from .views import shop_index, ProductsListView, OrderUpdateView, OrderDeleteView, OrderDetailView, ProductDetailView, ProductUpdateView, ProductArchiveView, shop_clients, OrderList, ProductAdd, OrderAdd
+from .views import (shop_index, ProductsListView, OrderUpdateView, OrderDeleteView, OrderDetailView,
+                    ProductDetailView, ProductUpdateView, ProductArchiveView, shop_clients,
+                    OrderList, ProductAdd, OrderAdd, DumpOrders)
 
 from django.urls import path
 
@@ -15,6 +17,7 @@ urlpatterns = [
     path('order_delete/<int:pk>/', OrderDeleteView.as_view(), name='order_delete'),
     path('clients/', shop_clients, name='clients'),
     path('orders/', OrderList.as_view(), name='orders'),
+    path('dump_orders/', DumpOrders.as_view(), name='dump_orders'),
     path('add_product/', ProductAdd.as_view(), name='add_product'),
     path('add_order/', OrderAdd.as_view(), name='add_order'),
 ]
