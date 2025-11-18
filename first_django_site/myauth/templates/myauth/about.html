@@ -1,0 +1,39 @@
+{%extends 'myauth/base.html'%}
+
+{% block head %}
+    <title> About me </title>
+{% endblock %}
+
+{% block body %}
+    <h1> User info. </h1>
+    {% if user.is_authenticated %}
+
+
+    <ul>
+        <li> <h2> Details. </h2>
+        <ul>
+            <li> Name: {{user.username}} </li>
+            <li> First name: {{user.firstname}} </li>
+            <li> Last name: {{user.lastname}} </li>
+            {% if user.profile.avatar %}
+                <li> Avatar: <img src="{{user.profile.avatar.url}}" alt="{{user.profile.avatar.name}}">  </li>
+            {% else %}
+                <li> Avatar: absent </li>
+            {% endif %}
+            {% if own %}
+                <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="file" name="avatar">
+                        <button type="submit">Сохранить</button>
+                </form>
+            {% endif %}
+            <li> Email: {{user.email}} </li>
+            <li> Biography: {{user.profile.bio}} </li>
+            <li> Agreement accepted: {{user.profile.agreement_accepted}} </li>
+        </ul>
+        </li>
+    </ul>
+    {% else %}
+        <p> User in anony-mouse</p>
+    {% endif %}
+{% endblock %}
