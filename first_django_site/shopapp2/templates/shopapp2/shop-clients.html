@@ -3,7 +3,7 @@
 {% block body %}
     <ul>
     {% for client in clients %}
-        <li> {% firstof client.first_name client.username %} </li>
+        <li> <a href="{% url 'myauth:about' user_id=client.pk %}"> {% firstof client.first_name client.username %} </a> </li>
     {% empty %}
         <p> А нету клиентов. Разбежались все. </p>
     {% endfor %}

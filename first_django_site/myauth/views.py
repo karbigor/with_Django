@@ -1,17 +1,49 @@
+import sys
 from telnetlib import LOGOUT
 
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import LogoutView
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, TemplateView
+from django.views.generic import CreateView, TemplateView, UpdateView
 from .models import Profile
+from django.contrib.auth.models import User
 
 
 class AboutMeView(TemplateView):
     template_name = 'myauth/about_me.html'
+    def post(self, request, *args, **kwargs):
+        user = self.request.user
+        profile,  create = Profile.objects.get_or_create(user=user)
+        profile.avatar = request.FILES['avatar']
+        profile.save()
+        sys.stderr.write(profile.avatar.url)
+        return redirect('myauth:about-me')
+
+class AboutView(TemplateView):
+    template_name = 'myauth/about.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user_id = self.kwargs['user_id']
+        user = get_object_or_404(User, id=user_id)
+        context['user'] = user
+        context['profile'] = getattr(user, 'profile', None)
+        context['own'] = False
+        if self.request.user == user or self.request.user.is_staff:
+            context['own'] = True
+        return context
+
+    def post(self, request, *args, **kwargs):
+        user_id = self.kwargs['user_id']
+        user = get_object_or_404(User, id=user_id)
+        profile = getattr(user, 'profile', None)
+        if self.request.user == user or self.request.user.is_staff:
+            profile.avatar = request.FILES['avatar']
+            profile.save()
+        return redirect('myauth:about', user_id=user.pk)
 
 class RegisterView(CreateView):
     form_class = UserCreationForm
