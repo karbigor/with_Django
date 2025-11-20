@@ -28,6 +28,8 @@ def mark_as_done(modeladmin: admin.ModelAdmin, request: HttpRequest, queryset: Q
 class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
 
     def percent_of_discount(self, obj: Product) -> str:
+        if obj.price == 0:
+            return '0%'
         return f'{round((obj.discount/obj.price)*100, 2)}%'
 
     list_display = 'pk', 'name', 'price', 'discount', 'description', "archived"

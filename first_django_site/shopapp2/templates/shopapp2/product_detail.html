@@ -1,17 +1,34 @@
 {% extends 'shopapp2/base.html' %}
+{%load i18n%}
 
 {% block body %}
-    <p>Товар - {{product.name}},</p>
-    <p>Описание - {{product.description}}</p>
-    <p>цена - {{product.price}},</p>
-    <p>скидка - {{product.discount}} </p>
-    <p>создан пользователем - {{product.created_by}}, {{product.created}}</p>
+    {% blocktranslate with name=product.name description=product.description %}
+        <p>Product - {{name}},</p>
+        <p>Description - {{description}},</p>
+    {% endblocktranslate %}
+
+    {% blocktranslate count price=product.price %}
+        <p>Price - {{price}} dollar,</p>
+    {% plural %}
+        <p>Price - {{price}} dollars,</p>
+    {% endblocktranslate %}
+
+    {% blocktranslate count discount=product.discount%}
+        <p>Discount - {{discount}} dollar,</p>
+    {% plural %}
+        <p>Discount - {{discount}} dollars,</p>
+    {% endblocktranslate %}
+
+    {% blocktranslate with created_by=product.created_by created=product.created %}
+        <p>Created by - {{created_by}}, {{created}}</p>
+    {% endblocktranslate %}
+
     {% if product.archived %}
-        <p> Архивирован </p>
+        <p> {% translate 'Archived' %} </p>
     {% else %}
-        <p> В продаже </p>
+        <p> {% translate 'On sale' %} </p>
     {% endif %}
-    <a href="{% url 'shopapp2:product_update' pk=product.pk %}"> Редактировать товар </a> <br>
-    <a href="{% url 'shopapp2:product_archive' pk=product.pk %}"> Удалить товар </a> <br>
-    <a href="{% url 'shopapp2:products_list' %}"> Вернуться к списку товаров </a>
+    <a href="{% url 'shopapp2:product_update' pk=product.pk %}"> {% translate 'Update product' %} </a> <br>
+    <a href="{% url 'shopapp2:product_archive' pk=product.pk %}"> {% translate 'Delete product' %} </a> <br>
+    <a href="{% url 'shopapp2:products_list' %}"> {% translate 'Back to product list' %} </a>
 {% endblock %}

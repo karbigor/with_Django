@@ -1,9 +1,14 @@
 from django.db import models
 from django.contrib.auth.models import User, Group
 from django.db.models import PROTECT
+from django.utils.translation import gettext_lazy as _, ngettext_lazy
 
 
 class Product(models.Model):
+    class Meta:
+        verbose_name = _('Product')
+        verbose_name_plural = _('Products')
+
     name = models.CharField(null=False, max_length=100, blank=False)
     description = models.TextField()
     price = models.DecimalField(max_digits=7, decimal_places=2, default=0)
@@ -14,12 +19,20 @@ class Product(models.Model):
 
     @property
     def pure_price(self):
-        return self.price - self.discount
+        if not self.price:
+            self.price = 0
+        if not self.discount:
+            self.discount = 0
+        return int(self.price) - int(self.discount)
 
     def __str__(self):
         return f'{self.name!r} - {self.price}'
 
 class Order(models.Model):
+    class Meta:
+        verbose_name = _('Order')
+        verbose_name_plural = _('Orders')
+
     address = models.CharField(null=False, max_length=300, blank=True)
     description = models.TextField()
     created = models.DateTimeField(auto_now_add=True)
