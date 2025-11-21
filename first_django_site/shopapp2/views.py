@@ -6,6 +6,7 @@ from django.contrib.auth.models import User, Group
 from django.shortcuts import render, reverse, redirect
 from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.urls import get_resolver, reverse_lazy
+from django.utils.translation import gettext_lazy as _
 import sys
 from shopapp2.forms import ProductForm, OrderForm
 
@@ -72,6 +73,7 @@ class ProductAdd(PermissionRequiredMixin, CreateView):
     fields = ['name', 'description', 'price', 'discount', 'archived',]
     success_url = reverse_lazy("shopapp2:products_list")
     def form_valid(self, form):
+        namememe = _('qwerty asdf')
         form.instance.created_by = self.request.user
         response = super().form_valid(form)
         return response

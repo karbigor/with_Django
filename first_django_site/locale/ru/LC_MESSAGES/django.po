@@ -1,0 +1,140 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-20 23:24+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: first_django_site/settings.py:126
+msgid "English"
+msgstr ""
+
+#: first_django_site/settings.py:127
+msgid "Russian"
+msgstr ""
+
+#: shopapp2/models.py:9
+msgid "Product"
+msgstr "Товар"
+
+#: shopapp2/models.py:10
+msgid "Products"
+msgstr "Товары"
+
+#: shopapp2/models.py:33
+msgid "Order"
+msgstr "Заказ"
+
+#: shopapp2/models.py:34
+msgid "Orders"
+msgstr "Заказы"
+
+#: shopapp2/templates/shopapp2/product_detail.html:5
+#, python-format
+msgid ""
+"\n"
+"        <p>Product - %(name)s,</p>\n"
+"        <p>Description - %(description)s,</p>\n"
+"    "
+msgstr ""
+
+#: shopapp2/templates/shopapp2/product_detail.html:10
+#, python-format
+msgid ""
+"\n"
+"        <p>Price - %(price)s dollar,</p>\n"
+"    "
+msgid_plural ""
+"\n"
+"        <p>Price - %(price)s dollars,</p>\n"
+"    "
+msgstr[0] ""
+"\n"
+"        <p>Цена - %(price)s доллар,</p>\n"
+"    "
+msgstr[1] ""
+"\n"
+"        <p>Цена - %(price)s доллара,</p>\n"
+"    "
+msgstr[2] ""
+"\n"
+"        <p>Цена - %(price)s долларов,</p>\n"
+"    "
+msgstr[3] ""
+"\n"
+"        <p>Цена - %(price)s долларов,</p>\n"
+"    "
+
+#: shopapp2/templates/shopapp2/product_detail.html:16
+#, python-format
+msgid ""
+"\n"
+"        <p>Discount - %(discount)s dollar,</p>\n"
+"    "
+msgid_plural ""
+"\n"
+"        <p>Discount - %(discount)s dollars,</p>\n"
+"    "
+msgstr[0] ""
+"\n"
+"        <p>Скидка - %(discount)s доллар,</p>\n"
+"    "
+msgstr[1] ""
+"\n"
+"        <p>Скидка - %(discount)s доллара,</p>\n"
+"    "
+msgstr[2] ""
+"\n"
+"        <p>Скидка - %(discount)s долларов,</p>\n"
+"    "
+msgstr[3] ""
+"\n"
+"        <p>Скидка - %(discount)s долларов,</p>\n"
+"    "
+
+#: shopapp2/templates/shopapp2/product_detail.html:22
+#, python-format
+msgid ""
+"\n"
+"        <p>Created by - %(created_by)s, %(created)s</p>\n"
+"    "
+msgstr ""
+
+#: shopapp2/templates/shopapp2/product_detail.html:27
+msgid "Archived"
+msgstr "Архивирован"
+
+#: shopapp2/templates/shopapp2/product_detail.html:29
+msgid "On sale"
+msgstr "В продаже"
+
+#: shopapp2/templates/shopapp2/product_detail.html:31
+msgid "Update product"
+msgstr "Редактировать товар"
+
+#: shopapp2/templates/shopapp2/product_detail.html:32
+msgid "Delete product"
+msgstr "Удалить товар"
+
+#: shopapp2/templates/shopapp2/product_detail.html:33
+msgid "Back to product list"
+msgstr "Вернуться к списку товаров"
+
+#: shopapp2/views.py:76
+msgid "qwerty asdf"
+msgstr "йцукен фыва"
