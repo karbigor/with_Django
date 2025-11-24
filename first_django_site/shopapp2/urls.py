@@ -2,14 +2,20 @@ from .views import (shop_index, ProductsListView, OrderUpdateView, OrderDeleteVi
                     ProductDetailView, ProductUpdateView, ProductArchiveView, shop_clients,
                     OrderList, ProductAdd, OrderAdd, DumpOrders)
 
-from django.urls import path
+from django.urls import path, include
+from .views import ProductViewSet, OrderViewSet
+from rest_framework.routers import DefaultRouter
 
 app_name = 'shopapp2'
+routers = DefaultRouter()
+routers.register("products", ProductViewSet)
+routers.register("orders", OrderViewSet)
 
 urlpatterns = [
     path('', shop_index, name='index'),
     path('products/', ProductsListView.as_view(), name='products_list'),
     path('product/<int:pk>/', ProductDetailView.as_view(), name='product_detail'),
+    path('api/', include(routers.urls)),
     path('order/<int:pk>/', OrderDetailView.as_view(), name='order_detail'),
     path('product_update/<int:pk>/', ProductUpdateView.as_view(), name='product_update'),
     path('product_archive/<int:pk>/', ProductArchiveView.as_view(), name='product_archive'),
