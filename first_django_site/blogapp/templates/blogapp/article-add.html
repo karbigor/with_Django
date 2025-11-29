@@ -1,0 +1,15 @@
+{% extends 'blogapp/base.html' %}
+
+{% block title %}
+    Блог
+{% endblock %}
+
+{% block body %}
+    <form method="Post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+    <p> <a href="{% url 'blogapp:category-add' %}"> Добавить категорию </a> </p>
+    <p> <a href="{% url 'blogapp:tag-add' %}"> Добавить тэг </a> </p>
+{% endblock %}

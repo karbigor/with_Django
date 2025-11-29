@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django_filters',
     'drf_spectacular',
     'myauth',
+    'blogapp.apps.BlogappConfig',
     'shopapp.apps.ShopappConfig',
     'shopapp2.apps.Shopapp2Config',
     'request_handler.apps.RequestHandlerConfig',
@@ -158,4 +159,26 @@ SPECTACULAR_SETTINGS = {
     'DESCRIPTION': 'Та ну шо тут описывать? Проект как проект.',
     'VERSION': '1.0.0 (единственная)',
     'SERVE_INCLUDE_SCHEMA': False,
+}
+
+LOGGING = {
+    'version': 1,
+    'filters': {
+        'require_debug_true': {
+            '()': 'django.utils.log.RequireDebugTrue',
+        }
+    },
+    'handlers': {
+        'console': {
+            'level': 'DEBUG',
+            'filters': ['require_debug_true'],
+            'class': 'logging.StreamHandler',
+        }
+    },
+    'loggers': {
+        'django.db.backends': {
+            'level': 'DEBUG',
+            'handlers': ['console'],
+        }
+    }
 }

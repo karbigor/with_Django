@@ -22,6 +22,7 @@ from django.conf.urls.i18n import i18n_patterns
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 urlpatterns = [
+    path('blog/', include('blogapp.urls')),
     path('shop/', include('shopapp.urls')),
     path("request_handler/", include("request_handler.urls")),
     path('accounts/', include('myauth.urls')),
