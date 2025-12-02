@@ -1,0 +1,23 @@
+{% extends 'blogapp/base.html' %}
+
+{% block title %}
+    Блог
+{% endblock %}
+
+{% block body %}
+    <ul>
+    {% for article in articles %}
+        <li> {{article.title}}, {{article.pub_date}}, {{article.author}}, {{article.category}}, {{article.content}} </li>
+        {%  for tag in article.tags.all %}
+            <ul>
+                <li>
+                    {{tag}}
+                </li>
+            </ul>
+        {% endfor %}
+    {% empty %}
+        <p> Блог пуст :-(</p>
+    {% endfor %}
+    </ul>
+    <a href="{% url 'blogapp:article-add' %}"> Добавить статью </a>
+{% endblock %}
