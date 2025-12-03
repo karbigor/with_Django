@@ -1,6 +1,7 @@
 asgiref==3.10.0
 attrs==25.4.0
 Django==5.2.7
+django-debug-toolbar==6.1.0
 django-filter==25.2
 django-rest==0.8.7
 djangorestframework==3.16.1
