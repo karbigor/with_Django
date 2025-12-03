@@ -1,5 +1,6 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, View
+from logging import getLogger
 
 from .models import Product, Order
 from django.contrib.auth.models import User, Group
@@ -13,6 +14,8 @@ from rest_framework.viewsets import ModelViewSet
 from rest_framework.filters import SearchFilter, OrderingFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from .serializers import ProductSerializer, OrderSerializer
+
+log = getLogger(__name__)
 
 class ProductViewSet(ModelViewSet):
     queryset = Product.objects.all()
@@ -54,6 +57,7 @@ class OrderViewSet(ModelViewSet):
 def shop_index(request: HttpRequest):
 
     def get_full_urls():
+        log.debug('Ищем все url-ы сайта.')
         domain = 'http://127.0.0.1:8000/'
         urls = []
 
@@ -66,6 +70,9 @@ def shop_index(request: HttpRequest):
                     urls.append(f"{domain}{path}")
 
         extract_paths(get_resolver().url_patterns)
+        log.info("Нашли url-ы:")
+        for url in urls:
+            log.info('%s', url)
         return urls
 
     full_urls = get_full_urls()
