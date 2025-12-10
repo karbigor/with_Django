@@ -1,7 +1,12 @@
+from io import TextIOWrapper
 from django.contrib import admin
 from django.db.models import QuerySet
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import render, redirect
+from django.urls import path
+import json
 
+from shopapp2.forms import JSONImportForm
 from shopapp2.models import Product, Order
 from shopapp2.admin_mixins import ExportAsCSVMixin
 
@@ -49,6 +54,7 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
+    change_list_template = 'shopapp2/orders_changelist.html'
 
     list_display = 'pk', 'client_verbose', 'address', 'done'
     list_display_links = ['pk']
@@ -62,6 +68,35 @@ class OrderAdmin(admin.ModelAdmin):
     def client_verbose(self, obj: Order):
         return obj.client.first_name or obj.client.username
 
+    def import_json(self, request: HttpRequest) -> HttpResponse:
+        if request.method == 'GET':
+            form = JSONImportForm
+            context = {
+                'form': form,
+            }
+            return render(request, 'admin/json_form.html', context)
+        else:
+            form = JSONImportForm(request.POST, request.FILES)
+            if not form.is_valid():
+                context = {
+                    'form': form,
+                }
+                return render(request, 'admin/json_form.html', context, status=400)
+            json_file = TextIOWrapper(form.files["json_file"].file, encoding=request.encoding)
+            reader = json.load(json_file)
+            for row in reader:
+                products_ids = row.pop('products_ids')
+                created_order = Order.objects.create(**row)
+                created_order.products.add(*products_ids)
 
+            self.message_user(request, "Данные импортированы в json-файл")
+            return redirect("..")
+
+    def get_urls(self):
+        urls = super().get_urls()
+        new_urls = [
+            path('import-orders-json/', self.import_json, name = 'import_orders_json', )
+        ]
+        return new_urls + urls
 #admin.site.register(Product)
 #admin.site.register(Order)

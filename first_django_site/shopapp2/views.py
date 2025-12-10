@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
+from django.contrib.syndication.views import Feed
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, View
 from logging import getLogger
 
@@ -180,6 +181,24 @@ class DumpOrders(UserPassesTestMixin, View):
         for order in orders
         ]
         return JsonResponse({'orders': orders_json})
+
+class LatestProductsFeed(Feed):
+    title = 'Rss-лента товаров shopapp2'
+    description = 'Самые свежие поступления на нашам сайте'
+    link = reverse_lazy('shopapp2:products_list')
+
+    def items(self):
+        return (Product.objects.filter(archived=False).order_by('-created')[:7])
+
+    def item_title(self, item: Product):
+        return item.name
+
+    def item_description(self, item: Product):
+        return item.description[:200]
+
+    def item_link(self, item: Product):
+        return reverse_lazy('shopapp2:product_detail', kwargs={'pk': item.pk})
+
 
 #def add_order(request: HttpRequest):
 #    if request.POST:

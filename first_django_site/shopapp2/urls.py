@@ -1,6 +1,6 @@
 from .views import (shop_index, ProductsListView, OrderUpdateView, OrderDeleteView, OrderDetailView,
                     ProductDetailView, ProductUpdateView, ProductArchiveView, shop_clients,
-                    OrderList, ProductAdd, OrderAdd, DumpOrders)
+                    OrderList, ProductAdd, OrderAdd, DumpOrders, LatestProductsFeed)
 
 from django.urls import path, include
 from .views import ProductViewSet, OrderViewSet
@@ -15,6 +15,7 @@ urlpatterns = [
     path('', shop_index, name='index'),
     path('products/', ProductsListView.as_view(), name='products_list'),
     path('product/<int:pk>/', ProductDetailView.as_view(), name='product_detail'),
+    path('products/latest/feed/', LatestProductsFeed(), name='products_feed'),
     path('api/', include(routers.urls)),
     path('order/<int:pk>/', OrderDetailView.as_view(), name='order_detail'),
     path('product_update/<int:pk>/', ProductUpdateView.as_view(), name='product_update'),

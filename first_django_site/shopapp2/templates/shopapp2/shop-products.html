@@ -2,7 +2,7 @@
 
 {% block body %}
     {% for product in products %}
-        <p> <a href="{% url 'shopapp2:product_detail' pk=product.pk %}">{{product.name}}</a>, цена - {{product.price}}, скидка - {{product.discount}}</p>
+        <p> {{product.pk}} <a href="{% url 'shopapp2:product_detail' pk=product.pk %}">{{product.name}}</a>, цена - {{product.price}}, скидка - {{product.discount}}</p>
     {% empty %}
         <p> Товары иссякли ((( </p>
     {% endfor %}

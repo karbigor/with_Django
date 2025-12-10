@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django_filters',
     'drf_spectacular',
     'myauth',
+    'django.contrib.sitemaps',
     'blogapp.apps.BlogappConfig',
     'shopapp.apps.ShopappConfig',
     'shopapp2.apps.Shopapp2Config',

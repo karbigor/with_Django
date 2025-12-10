@@ -1,0 +1,18 @@
+[
+  {
+    "address": "Хотькуда",
+    "description": "Заказ. Просто заказ.",
+    "created": "2025-12-09",
+    "done": false,
+    "client_id": 1,
+    "products_ids": [1, 2]
+  },
+  {
+    "address": "Самовывоз",
+    "description": "Заказ. Снова заказ.",
+    "created": "2025-12-10",
+    "done": false,
+    "client_id": 2,
+    "products_ids": [3]
+  }
+]
