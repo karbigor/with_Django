@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User, Group
 from django.db.models import PROTECT
+from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _, ngettext_lazy
 
 
@@ -16,6 +17,9 @@ class Product(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     archived = models.BooleanField(default=False)
     created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+
+    def get_absolute_url(self):
+        return reverse_lazy(f'shopapp2:product_detail', kwargs = {'pk': self.pk})
 
     @property
     def pure_price(self):
