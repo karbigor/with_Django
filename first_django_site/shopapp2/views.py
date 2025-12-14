@@ -227,13 +227,13 @@ class DumpUserOrders(LoginRequiredMixin, View):
         return user.is_staff or user.is_superuser
 
     def get(self, request, user_id):
-        owner = User.objects.filter(pk=user_id).first()
-        if owner:
-            user_id = owner.pk
-        user = get_object_or_404(User, pk = user_id)
         cache_key = f'{user_id} products data'
         orders_json = cache.get(cache_key)
         if not orders_json:
+            owner = User.objects.filter(pk=user_id).first()
+            if owner:
+                user_id = owner.pk
+            user = get_object_or_404(User, pk = user_id)
             orders = Order.objects.filter(client=user.pk).order_by('pk')
 
             orders_json = [{
