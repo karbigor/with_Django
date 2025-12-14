@@ -1,11 +1,14 @@
-from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
+from timeit import default_timer
+
+from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin, LoginRequiredMixin
 from django.contrib.syndication.views import Feed
+from django.core.cache import cache
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, View
 from logging import getLogger
 
 from .models import Product, Order
 from django.contrib.auth.models import User, Group
-from django.shortcuts import render, reverse, redirect
+from django.shortcuts import render, reverse, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.urls import get_resolver, reverse_lazy
 from django.utils.translation import gettext_lazy as _
@@ -199,6 +202,52 @@ class LatestProductsFeed(Feed):
     def item_link(self, item: Product):
         return reverse_lazy('shopapp2:product_detail', kwargs={'pk': item.pk})
 
+class UserOrdersListView(LoginRequiredMixin, ListView):
+    template_name = 'shopapp2/user-orders.html'
+    context_object_name = 'orders'
+
+    def get_queryset(self):
+        self.owner = User.objects.filter(pk=self.kwargs['user_id']).first()
+        queryset = Order.objects.filter(client=self.owner)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        user_id = None
+        if self.owner:
+            user_id = self.owner.pk
+        user = get_object_or_404(User, pk = user_id)
+        context = super().get_context_data(**kwargs)
+        context['owner'] = user
+        context['time_running'] = default_timer()
+        return context
+
+class DumpUserOrders(LoginRequiredMixin, View):
+    def test_func(self):
+        user = self.request.user
+        return user.is_staff or user.is_superuser
+
+    def get(self, request, user_id):
+        owner = User.objects.filter(pk=user_id).first()
+        if owner:
+            user_id = owner.pk
+        user = get_object_or_404(User, pk = user_id)
+        cache_key = f'{user_id} products data'
+        orders_json = cache.get(cache_key)
+        if not orders_json:
+            orders = Order.objects.filter(client=user.pk).order_by('pk')
+
+            orders_json = [{
+                'pk': order.pk,
+                'address': order.address,
+                'client': str(order.client),
+                'created': str(order.created),
+                'description': order.description,
+                'load_time': default_timer()
+            }
+            for order in orders
+            ]
+            cache.set(cache_key, orders_json, 180)
+        return JsonResponse({'orders': orders_json})
 
 #def add_order(request: HttpRequest):
 #    if request.POST:

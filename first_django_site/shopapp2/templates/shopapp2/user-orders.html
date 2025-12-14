@@ -1,0 +1,25 @@
+{% extends 'shopapp2/base.html' %}
+{% load cache %}
+
+{% block body %}
+    {% if orders %}
+        <p>Пользователь {{owner}} выполнил следующие заказы:</p>
+        {% cache 300 owner owner.pk %}
+        <p> {{time_running}} </p>
+        <ul>
+        {% for order in orders %}
+            <li> <a href="{% url 'shopapp2:order_detail' pk=order.pk %}">Заказ № {{order.pk}}</a>, клиент - {{order.client}}</li>
+            {% for product in order.products.all %}
+                <li>{{product.name}}</li>
+            {% empty %}
+                <li>Пусто (</li>
+            {% endfor %}
+        {% endfor %}
+        </ul>
+        {% endcache %}
+    {% else %}
+        <p>У пользователя {{owner}} ещё нет заказов</p>
+    {% endif %}
+    <a href="{% url 'shopapp2:add_order' %}">Добавить заказ</a>
+
+{% endblock %}
