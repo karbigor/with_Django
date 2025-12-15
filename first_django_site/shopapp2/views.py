@@ -207,17 +207,13 @@ class UserOrdersListView(LoginRequiredMixin, ListView):
     context_object_name = 'orders'
 
     def get_queryset(self):
-        self.owner = User.objects.filter(pk=self.kwargs['user_id']).first()
+        self.owner = get_object_or_404(User, pk=self.kwargs['user_id'])
         queryset = Order.objects.filter(client=self.owner)
         return queryset
 
     def get_context_data(self, **kwargs):
-        user_id = None
-        if self.owner:
-            user_id = self.owner.pk
-        user = get_object_or_404(User, pk = user_id)
         context = super().get_context_data(**kwargs)
-        context['owner'] = user
+        context['owner'] = self.owner
         context['time_running'] = default_timer()
         return context
 
@@ -228,26 +224,14 @@ class DumpUserOrders(LoginRequiredMixin, View):
 
     def get(self, request, user_id):
         cache_key = f'{user_id} products data'
-        orders_json = cache.get(cache_key)
-        if not orders_json:
-            owner = User.objects.filter(pk=user_id).first()
-            if owner:
-                user_id = owner.pk
-            user = get_object_or_404(User, pk = user_id)
-            orders = Order.objects.filter(client=user.pk).order_by('pk')
-
-            orders_json = [{
-                'pk': order.pk,
-                'address': order.address,
-                'client': str(order.client),
-                'created': str(order.created),
-                'description': order.description,
-                'load_time': default_timer()
-            }
-            for order in orders
-            ]
-            cache.set(cache_key, orders_json, 180)
-        return JsonResponse({'orders': orders_json})
+        serialized = cache.get(cache_key)
+        if not serialized:
+            owner = get_object_or_404(User, pk = user_id)
+            orders = Order.objects.filter(client=owner).prefetch_related('products').order_by('pk')
+            serialized = OrderSerializer(orders, many=True)
+            serialized.data[0]['query_time'] = default_timer()
+            cache.set(cache_key, serialized, 180)
+        return JsonResponse({'orders': serialized.data})
 
 #def add_order(request: HttpRequest):
 #    if request.POST:
