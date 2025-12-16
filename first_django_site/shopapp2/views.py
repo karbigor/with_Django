@@ -1,11 +1,14 @@
-from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin
+from timeit import default_timer
+
+from django.contrib.auth.mixins import PermissionRequiredMixin, UserPassesTestMixin, LoginRequiredMixin
 from django.contrib.syndication.views import Feed
+from django.core.cache import cache
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, View
 from logging import getLogger
 
 from .models import Product, Order
 from django.contrib.auth.models import User, Group
-from django.shortcuts import render, reverse, redirect
+from django.shortcuts import render, reverse, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.urls import get_resolver, reverse_lazy
 from django.utils.translation import gettext_lazy as _
@@ -199,6 +202,36 @@ class LatestProductsFeed(Feed):
     def item_link(self, item: Product):
         return reverse_lazy('shopapp2:product_detail', kwargs={'pk': item.pk})
 
+class UserOrdersListView(LoginRequiredMixin, ListView):
+    template_name = 'shopapp2/user-orders.html'
+    context_object_name = 'orders'
+
+    def get_queryset(self):
+        self.owner = get_object_or_404(User, pk=self.kwargs['user_id'])
+        queryset = Order.objects.filter(client=self.owner)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['owner'] = self.owner
+        context['time_running'] = default_timer()
+        return context
+
+class DumpUserOrders(LoginRequiredMixin, View):
+    def test_func(self):
+        user = self.request.user
+        return user.is_staff or user.is_superuser
+
+    def get(self, request, user_id):
+        cache_key = f'{user_id} products data'
+        serialized = cache.get(cache_key)
+        if not serialized:
+            owner = get_object_or_404(User, pk = user_id)
+            orders = Order.objects.filter(client=owner).prefetch_related('products').order_by('pk')
+            serialized = OrderSerializer(orders, many=True)
+            serialized.data[0]['query_time'] = default_timer()
+            cache.set(cache_key, serialized, 180)
+        return JsonResponse({'orders': serialized.data})
 
 #def add_order(request: HttpRequest):
 #    if request.POST:
